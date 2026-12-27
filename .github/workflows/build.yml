@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unpack project
-        run:  unzip -o MegaQuizArena_Android_Project_1_4_PeerJS_Selfie.zip -d project 
+        run:  unzip -o MegaQuizArena_Android_1_3_GitHub.zip -d project
 
       - uses: actions/setup-java@v4
         with:
