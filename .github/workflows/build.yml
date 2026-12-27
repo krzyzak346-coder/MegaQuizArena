@@ -10,6 +10,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,12 +27,12 @@ jobs:
         run: |
           PROJECT_DIR=$(find project -type f \( -name settings.gradle -o -name settings.gradle.kts \) -printf '%h\n' | head -n 1)
           if [ -z "$PROJECT_DIR" ]; then
-            echo "Nie znaleziono pliku settings.gradle!"
+            echo "Nie znaleziono projektu Gradle"
             find project -maxdepth 5 -type f | head -100
             exit 1
           fi
-          echo "Znaleziono projekt: $PROJECT_DIR"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Znaleziono: $PROJECT_DIR"
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -41,8 +45,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Setup Android
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" assembleDebug
@@ -52,4 +59,5 @@ jobs:
         with:
           name: Mega-Quiz-Arena-APK
           path: project/**/app/build/outputs/apk/debug/app-debug.apk
+
 
