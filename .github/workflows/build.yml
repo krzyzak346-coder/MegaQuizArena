@@ -21,7 +21,7 @@ jobs:
       - name: Unpack project
         run: |
           mkdir -p project
-          unzip -o MegaQuizArena_Android_2_0_GitHub.zip -d project
+          unzip -o MegaQuizArena_Android_2_1_GitHub.zip -d project
 
       - name: Find Android project
         run: |
